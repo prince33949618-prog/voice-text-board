@@ -1,0 +1,128 @@
+[
+  {
+    "coin_id": "KR-10-1966-brass",
+    "year": 1966,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-10-1970-brass",
+    "year": 1970,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-10-1970-red",
+    "year": 1970,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-10-1977-red",
+    "year": 1977,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-10-1981-red",
+    "year": 1981,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-50-1972-old",
+    "year": 1972,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-50-1977-old",
+    "year": 1977,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-50-1993-std",
+    "year": 1993,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-50-2014-std",
+    "year": 2014,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-100-1970-old",
+    "year": 1970,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-100-1971-old",
+    "year": 1971,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-100-1972-old",
+    "year": 1972,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-100-1974-old",
+    "year": 1974,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-100-1977-old",
+    "year": 1977,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-100-1981-old",
+    "year": 1981,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-100-1998-std",
+    "year": 1998,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-500-1987-std",
+    "year": 1987,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  },
+  {
+    "coin_id": "KR-500-1998-std",
+    "year": 1998,
+    "mintage": null,
+    "source_id": "SRC-BOK",
+    "verified": false
+  }
+]

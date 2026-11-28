@@ -1,0 +1,115 @@
+﻿id,group,name,path,source_type,status
+A01,A 브랜드·메인,메인 로고,assets/brand/logo-main.svg,디자인 제작,제작 완료 (assets/brand)
+A02,A 브랜드·메인,가로형 로고,assets/brand/logo-horizontal.svg,디자인 제작,제작 완료 (assets/brand)
+A03,A 브랜드·메인,앱 아이콘,assets/brand/app-icon.png,디자인 제작,"제작 완료 (assets/brand, public/icons)"
+A04,A 브랜드·메인,메인 히어로,assets/banners/hero-coins.webp,디자인 제작,미착수
+A05,A 브랜드·메인,희귀 동전 발견 배너,assets/banners/banner-rare.webp,디자인 제작,미착수
+A06,A 브랜드·메인,동전 도감 배너,assets/banners/banner-catalog.webp,디자인 제작,미착수
+A07,A 브랜드·메인,AI 감정 캐릭터,assets/banners/mascot-default.webp,디자인 제작,미착수
+A08,A 브랜드·메인,축하 캐릭터,assets/banners/mascot-success.webp,디자인 제작,미착수
+B01,B 촬영 가이드,한 개 동전 촬영,assets/guides/guide-single.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+B02,B 촬영 가이드,여러 동전 촬영,assets/guides/guide-multiple.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+B03,B 촬영 가이드,앞뒷면 촬영,assets/guides/guide-flip.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+B04,B 촬영 가이드,올바른 촬영 거리,assets/guides/guide-distance.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+B05,B 촬영 가이드,올바른 조명,assets/guides/guide-light.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+B06,B 촬영 가이드,동전 겹침 오류,assets/guides/error-overlap.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+B07,B 촬영 가이드,흐린 사진 오류,assets/guides/error-blur.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+B08,B 촬영 가이드,빛 반사 오류,assets/guides/error-glare.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+B09,B 촬영 가이드,연도 확대 촬영,assets/guides/guide-year.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+B10,B 촬영 가이드,배경 선택 방법,assets/guides/guide-background.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+C01,C 대표 동전 실물,1원 앞면,assets/coins/1-obverse.webp,실물 확보,미확보 (사용 권한 필요)
+C02,C 대표 동전 실물,1원 뒷면,assets/coins/1-reverse.webp,실물 확보,미확보 (사용 권한 필요)
+C03,C 대표 동전 실물,5원 앞면,assets/coins/5-obverse.webp,실물 확보,미확보 (사용 권한 필요)
+C04,C 대표 동전 실물,5원 뒷면,assets/coins/5-reverse.webp,실물 확보,미확보 (사용 권한 필요)
+C05,C 대표 동전 실물,10원 앞면,assets/coins/10-obverse.webp,실물 확보,미확보 (사용 권한 필요)
+C06,C 대표 동전 실물,10원 뒷면,assets/coins/10-reverse.webp,실물 확보,미확보 (사용 권한 필요)
+C07,C 대표 동전 실물,50원 앞면,assets/coins/50-obverse.webp,실물 확보,미확보 (사용 권한 필요)
+C08,C 대표 동전 실물,50원 뒷면,assets/coins/50-reverse.webp,실물 확보,미확보 (사용 권한 필요)
+C09,C 대표 동전 실물,100원 앞면,assets/coins/100-obverse.webp,실물 확보,미확보 (사용 권한 필요)
+C10,C 대표 동전 실물,100원 뒷면,assets/coins/100-reverse.webp,실물 확보,미확보 (사용 권한 필요)
+C11,C 대표 동전 실물,500원 앞면,assets/coins/500-obverse.webp,실물 확보,미확보 (사용 권한 필요)
+C12,C 대표 동전 실물,500원 뒷면,assets/coins/500-reverse.webp,실물 확보,미확보 (사용 권한 필요)
+D01,D 희귀 동전 실물,1966 10원 앞면,assets/rare-coins/10-1966-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D02,D 희귀 동전 실물,1966 10원 뒷면,assets/rare-coins/10-1966-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D03,D 희귀 동전 실물,1970-red 10원 앞면,assets/rare-coins/10-1970-red-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D04,D 희귀 동전 실물,1970-red 10원 뒷면,assets/rare-coins/10-1970-red-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D05,D 희귀 동전 실물,1970-brass 10원 앞면,assets/rare-coins/10-1970-brass-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D06,D 희귀 동전 실물,1970-brass 10원 뒷면,assets/rare-coins/10-1970-brass-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D07,D 희귀 동전 실물,1977 10원 앞면,assets/rare-coins/10-1977-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D08,D 희귀 동전 실물,1977 10원 뒷면,assets/rare-coins/10-1977-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D09,D 희귀 동전 실물,1981 10원 앞면,assets/rare-coins/10-1981-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D10,D 희귀 동전 실물,1981 10원 뒷면,assets/rare-coins/10-1981-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D11,D 희귀 동전 실물,1972 50원 앞면,assets/rare-coins/50-1972-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D12,D 희귀 동전 실물,1972 50원 뒷면,assets/rare-coins/50-1972-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D13,D 희귀 동전 실물,1977 50원 앞면,assets/rare-coins/50-1977-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D14,D 희귀 동전 실물,1977 50원 뒷면,assets/rare-coins/50-1977-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D15,D 희귀 동전 실물,1993 50원 앞면,assets/rare-coins/50-1993-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D16,D 희귀 동전 실물,1993 50원 뒷면,assets/rare-coins/50-1993-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D17,D 희귀 동전 실물,2014 50원 앞면,assets/rare-coins/50-2014-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D18,D 희귀 동전 실물,2014 50원 뒷면,assets/rare-coins/50-2014-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D19,D 희귀 동전 실물,1970 100원 앞면,assets/rare-coins/100-1970-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D20,D 희귀 동전 실물,1970 100원 뒷면,assets/rare-coins/100-1970-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D21,D 희귀 동전 실물,1971 100원 앞면,assets/rare-coins/100-1971-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D22,D 희귀 동전 실물,1971 100원 뒷면,assets/rare-coins/100-1971-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D23,D 희귀 동전 실물,1972 100원 앞면,assets/rare-coins/100-1972-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D24,D 희귀 동전 실물,1972 100원 뒷면,assets/rare-coins/100-1972-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D25,D 희귀 동전 실물,1974 100원 앞면,assets/rare-coins/100-1974-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D26,D 희귀 동전 실물,1974 100원 뒷면,assets/rare-coins/100-1974-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D27,D 희귀 동전 실물,1977 100원 앞면,assets/rare-coins/100-1977-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D28,D 희귀 동전 실물,1977 100원 뒷면,assets/rare-coins/100-1977-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D29,D 희귀 동전 실물,1981 100원 앞면,assets/rare-coins/100-1981-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D30,D 희귀 동전 실물,1981 100원 뒷면,assets/rare-coins/100-1981-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D31,D 희귀 동전 실물,1998 100원 앞면,assets/rare-coins/100-1998-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D32,D 희귀 동전 실물,1998 100원 뒷면,assets/rare-coins/100-1998-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D33,D 희귀 동전 실물,1987 500원 앞면,assets/rare-coins/500-1987-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D34,D 희귀 동전 실물,1987 500원 뒷면,assets/rare-coins/500-1987-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D35,D 희귀 동전 실물,1998 500원 앞면,assets/rare-coins/500-1998-obverse.webp,실물 확보,미확보 (생성형 AI 금지)
+D36,D 희귀 동전 실물,1998 500원 뒷면,assets/rare-coins/500-1998-reverse.webp,실물 확보,미확보 (생성형 AI 금지)
+E01,E 보존 상태 비교,1원 마모,assets/conditions/1-worn.webp,실물 확보,미확보
+E02,E 보존 상태 비교,1원 일반,assets/conditions/1-used.webp,실물 확보,미확보
+E03,E 보존 상태 비교,1원 양호,assets/conditions/1-fine.webp,실물 확보,미확보
+E04,E 보존 상태 비교,1원 미사용,assets/conditions/1-unc.webp,실물 확보,미확보
+E05,E 보존 상태 비교,5원 마모,assets/conditions/5-worn.webp,실물 확보,미확보
+E06,E 보존 상태 비교,5원 일반,assets/conditions/5-used.webp,실물 확보,미확보
+E07,E 보존 상태 비교,5원 양호,assets/conditions/5-fine.webp,실물 확보,미확보
+E08,E 보존 상태 비교,5원 미사용,assets/conditions/5-unc.webp,실물 확보,미확보
+E09,E 보존 상태 비교,10원 마모,assets/conditions/10-worn.webp,실물 확보,미확보
+E10,E 보존 상태 비교,10원 일반,assets/conditions/10-used.webp,실물 확보,미확보
+E11,E 보존 상태 비교,10원 양호,assets/conditions/10-fine.webp,실물 확보,미확보
+E12,E 보존 상태 비교,10원 미사용,assets/conditions/10-unc.webp,실물 확보,미확보
+E13,E 보존 상태 비교,50원 마모,assets/conditions/50-worn.webp,실물 확보,미확보
+E14,E 보존 상태 비교,50원 일반,assets/conditions/50-used.webp,실물 확보,미확보
+E15,E 보존 상태 비교,50원 양호,assets/conditions/50-fine.webp,실물 확보,미확보
+E16,E 보존 상태 비교,50원 미사용,assets/conditions/50-unc.webp,실물 확보,미확보
+E17,E 보존 상태 비교,100원 마모,assets/conditions/100-worn.webp,실물 확보,미확보
+E18,E 보존 상태 비교,100원 일반,assets/conditions/100-used.webp,실물 확보,미확보
+E19,E 보존 상태 비교,100원 양호,assets/conditions/100-fine.webp,실물 확보,미확보
+E20,E 보존 상태 비교,100원 미사용,assets/conditions/100-unc.webp,실물 확보,미확보
+E21,E 보존 상태 비교,500원 마모,assets/conditions/500-worn.webp,실물 확보,미확보
+E22,E 보존 상태 비교,500원 일반,assets/conditions/500-used.webp,실물 확보,미확보
+E23,E 보존 상태 비교,500원 양호,assets/conditions/500-fine.webp,실물 확보,미확보
+E24,E 보존 상태 비교,500원 미사용,assets/conditions/500-unc.webp,실물 확보,미확보
+F01,F 감정 결과,매우 희귀 동전,assets/results/f01.webp,디자인 제작,대체 구현 (CSS 배지·애니메이션)
+F02,F 감정 결과,희귀 동전,assets/results/f02.webp,디자인 제작,대체 구현 (CSS 배지·애니메이션)
+F03,F 감정 결과,수집 가치 있음,assets/results/f03.webp,디자인 제작,대체 구현 (CSS 배지·애니메이션)
+F04,F 감정 결과,관심 동전,assets/results/f04.webp,디자인 제작,대체 구현 (CSS 배지·애니메이션)
+F05,F 감정 결과,일반 동전,assets/results/f05.webp,디자인 제작,대체 구현 (CSS 배지·애니메이션)
+F06,F 감정 결과,AI 분석 중,assets/results/f06.webp,디자인 제작,대체 구현 (CSS 배지·애니메이션)
+F07,F 감정 결과,감정 완료,assets/results/f07.webp,디자인 제작,대체 구현 (CSS 배지·애니메이션)
+F08,F 감정 결과,판독 실패,assets/results/f08.webp,디자인 제작,대체 구현 (CSS 배지·애니메이션)
+F09,F 감정 결과,전문 감정 필요,assets/results/f09.webp,디자인 제작,미착수
+F10,F 감정 결과,시세 데이터 부족,assets/results/f10.webp,디자인 제작,미착수
+G01,G 판매·보관함,전문 화폐 매입업체,assets/selling/g01.webp,디자인 제작,미착수
+G02,G 판매·보관함,경매 판매,assets/selling/g02.webp,디자인 제작,미착수
+G03,G 판매·보관함,개인 거래,assets/selling/g03.webp,디자인 제작,미착수
+G04,G 판매·보관함,은행 교환,assets/selling/g04.webp,디자인 제작,미착수
+G05,G 판매·보관함,내 동전 보관함,assets/selling/g05.webp,디자인 제작,미착수
+G06,G 판매·보관함,빈 보관함,assets/selling/g06.webp,디자인 제작,미착수
+G07,G 판매·보관함,판매 완료,assets/selling/g07.webp,디자인 제작,미착수
+G08,G 판매·보관함,안전 거래 안내,assets/selling/g08.webp,디자인 제작,미착수
+H01,H 관리·주의,동전 세척 금지,assets/guides/h01.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+H02,H 관리·주의,동전 테두리 잡는 방법,assets/guides/h02.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+H03,H 관리·주의,동전 전용 케이스 보관,assets/guides/h03.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+H04,H 관리·주의,긁힘 및 충격 방지,assets/guides/h04.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+H05,H 관리·주의,위조·변조 주의,assets/guides/h05.webp,디자인 제작,미착수 (현재 텍스트 가이드)
+H06,H 관리·주의,안전한 포장 및 배송,assets/guides/h06.webp,디자인 제작,미착수 (현재 텍스트 가이드)

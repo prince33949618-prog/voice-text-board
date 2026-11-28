@@ -1,0 +1,72 @@
+[
+  {
+    "dealer_id": "DL-BANK",
+    "type": "bank",
+    "name": "시중 은행 영업점",
+    "description": "일반 동전을 액면가로 교환·입금합니다.",
+    "buys_circulated": true,
+    "buyable_years": "전체",
+    "homepage": null,
+    "contact": "가까운 영업점 방문",
+    "fee": "없음 (은행별 상이)",
+    "cautions": "희귀 후보 동전은 교환 전에 먼저 확인하세요.",
+    "last_checked_at": null,
+    "verified": false
+  },
+  {
+    "dealer_id": "DL-DEALER",
+    "type": "dealer",
+    "name": "전문 화폐 매입업체",
+    "description": "사진 감정 후 매입가를 제시합니다. 등록된 업체 정보가 아직 없습니다.",
+    "buys_circulated": null,
+    "buyable_years": null,
+    "homepage": null,
+    "contact": null,
+    "fee": null,
+    "cautions": "여러 곳의 견적을 비교하고, 실물 발송 전 매입 조건을 서면으로 확인하세요.",
+    "last_checked_at": null,
+    "verified": false
+  },
+  {
+    "dealer_id": "DL-AUCTION",
+    "type": "auction",
+    "name": "화폐 전문 경매",
+    "description": "고가 희귀 동전의 위탁 판매에 적합합니다. 등록된 경매사 정보가 아직 없습니다.",
+    "buys_circulated": null,
+    "buyable_years": null,
+    "homepage": null,
+    "contact": null,
+    "fee": null,
+    "cautions": "낙찰 수수료와 정산 기간을 확인하세요.",
+    "last_checked_at": null,
+    "verified": false
+  },
+  {
+    "dealer_id": "DL-COLLECTOR",
+    "type": "collector",
+    "name": "개인 수집가 거래",
+    "description": "수집 커뮤니티 등에서 가격을 협의해 직접 판매합니다.",
+    "buys_circulated": true,
+    "buyable_years": null,
+    "homepage": null,
+    "contact": null,
+    "fee": "없음",
+    "cautions": "선입금 요구, 외부 메신저 유도 등 사기 수법에 주의하세요.",
+    "last_checked_at": null,
+    "verified": false
+  },
+  {
+    "dealer_id": "DL-MARKET",
+    "type": "marketplace",
+    "name": "중고 거래 플랫폼",
+    "description": "판매글을 직접 등록합니다. 자동 생성된 판매글을 활용할 수 있습니다.",
+    "buys_circulated": true,
+    "buyable_years": null,
+    "homepage": null,
+    "contact": null,
+    "fee": "플랫폼별 상이",
+    "cautions": "안전결제를 이용하고, 호가는 실제 거래가와 다를 수 있습니다.",
+    "last_checked_at": null,
+    "verified": false
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "source_id": "SRC-DEMO",
+    "name": "가상 데모 데이터",
+    "kind": "demo",
+    "url": null,
+    "note": "UI·가격 산정 로직 시연용으로 생성한 데이터입니다. 실제 거래가 아닙니다.",
+    "verified_by": null,
+    "verified_at": null
+  },
+  {
+    "source_id": "SRC-BOK",
+    "name": "한국은행 화폐 발행 자료",
+    "kind": "official",
+    "url": null,
+    "note": "발행 연도·발행량·스펙 검증 예정 출처. 아직 대조하지 않았습니다.",
+    "verified_by": null,
+    "verified_at": null
+  }
+]
