@@ -52,19 +52,25 @@ async function callAnthropic(images: Img[]): Promise<unknown> {
   return extractJson(json.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
 }
 
-async function callGemini(images: Img[]): Promise<unknown> {
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
-    body: JSON.stringify({
-      contents: [{ parts: [...images.map((im) => ({ inline_data: { mime_type: im.mediaType, data: im.data } })), { text: VISION_PROMPT }] }],
-      generationConfig: { responseMimeType: "application/json", temperature: 0 },
-    }),
-  });
-  if (!res.ok) throw new Error(`Gemini API ${res.status}`);
-  const json = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
-  return extractJson(json.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "");
+async function callGemini(images: Img[], apiKey = process.env.GEMINI_API_KEY!): Promise<unknown> {
+  // 모델 이름이 폐기되면 404가 나므로 다음 후보로 넘어간다
+  const models = [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash"].filter((m, i, a): m is string => !!m && a.indexOf(m) === i);
+  let last: GeminiError | null = null;
+  for (const model of models) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
+      body: JSON.stringify({
+        contents: [{ parts: [...images.map((im) => ({ inline_data: { mime_type: im.mediaType, data: im.data } })), { text: VISION_PROMPT }] }],
+        generationConfig: { responseMimeType: "application/json", temperature: 0 },
+      }),
+    });
+    if (res.status === 404) { last = new GeminiError(404); continue; }
+    if (!res.ok) throw new GeminiError(res.status);
+    const json = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+    return extractJson(json.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "");
+  }
+  throw last ?? new GeminiError(500);
 }
 
 export function activeProvider(): "anthropic" | "gemini" | null {
@@ -75,8 +81,14 @@ export function activeProvider(): "anthropic" | "gemini" | null {
   return null;
 }
 
-export async function readCoins(images: Img[]) {
+export class GeminiError extends Error {
+  constructor(public status: number) { super(`Gemini API ${status}`); }
+}
+
+/** 서버 키가 있으면 서버 키, 없으면 사용자가 보낸 본인 Gemini 키(요청 1회에만 사용, 저장·로그 없음) */
+export async function readCoins(images: Img[], userGeminiKey?: string | null) {
   const p = activeProvider();
-  if (!p) return null;
-  return { provider: p, raw: p === "anthropic" ? await callAnthropic(images) : await callGemini(images) };
+  if (p) return { provider: p, keySource: "server" as const, raw: p === "anthropic" ? await callAnthropic(images) : await callGemini(images) };
+  if (userGeminiKey) return { provider: "gemini" as const, keySource: "user" as const, raw: await callGemini(images, userGeminiKey) };
+  return null;
 }

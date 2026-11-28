@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { SettingsToggles } from "@/components/Settings";
+import { AiKeySettings } from "@/components/AiKeySettings";
 
 const DO = [
   ["한 개 촬영", "동전을 화면 중앙 원 안에 꽉 차게 맞추고 앞면 → 뒷면 순서로 촬영합니다."],
@@ -43,6 +44,7 @@ export default function Guide() {
           </ul>
         </section>
         <h2 className="font-bold">효과음 · 모션</h2>
+        <AiKeySettings />
         <SettingsToggles />
         <Link href="/scan" className="btn-primary h-14 w-full text-lg">감정 시작하기</Link>
       </div>

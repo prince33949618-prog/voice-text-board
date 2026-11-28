@@ -4,7 +4,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { prepareImage, type PreparedImage } from "@/lib/image.client";
-import { saveScan, uid } from "@/lib/store.client";
+import { requestAnalysis, saveScan, uid, userKey } from "@/lib/store.client";
+import { AiKeySettings } from "@/components/AiKeySettings";
 import { play } from "@/lib/sound.client";
 import type { AnalysisResponse } from "@/lib/types";
 
@@ -20,6 +21,11 @@ export function ScanFlow() {
   const [photos, setPhotos] = useState<PreparedImage[]>([]);
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [aiReady, setAiReady] = useState<boolean | null>(null);
+  const checkAi = useCallback(() => {
+    fetch("/api/status").then((r) => r.json()).then((s) => setAiReady(!!s.serverAi || !!userKey.get())).catch(() => setAiReady(!!userKey.get()));
+  }, []);
+  useEffect(() => { checkAi(); }, [checkAi]);
 
   useEffect(() => { if (params.get("upload")) { setMode("multi"); setStep("camera"); setTimeout(() => fileRef.current?.click(), 50); } }, [params]);
 
@@ -42,13 +48,7 @@ export function ScanFlow() {
     play("scan");
     let analysis: AnalysisResponse;
     try {
-      const res = await fetch("/api/analyze", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ mode, images: photos.map((p) => ({ data: p.base64, mediaType: p.mediaType })) }),
-      });
-      if (res.status === 429) throw new Error((await res.json()).error);
-      analysis = await res.json();
+      analysis = await requestAnalysis(mode!, photos.map((p) => ({ data: p.base64, mediaType: p.mediaType })));
     } catch (e) {
       analysis = { mode: "manual", provider: null, quality: { ok: true, issues: [] }, coins: [], message: e instanceof Error ? e.message : "네트워크 오류로 AI 판독에 실패했습니다. 직접 입력해 주세요." };
     }
@@ -113,6 +113,12 @@ export function ScanFlow() {
             )}
             {error && <p className="text-sm text-danger">{error}</p>}
 
+            {aiReady === false && (
+              <div className="space-y-2">
+                <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">AI 판독 키가 없어 지금 분석하면 <b>직접 입력</b>으로 진행됩니다. 아래에 Gemini API 키를 넣으면 사진을 자동으로 읽습니다.</p>
+                <AiKeySettings compact onSaved={checkAi} />
+              </div>
+            )}
             {needBack && (
               <button className="btn-ghost w-full" onClick={() => setStep("camera")}>뒷면(연도 면) 촬영 추가</button>
             )}

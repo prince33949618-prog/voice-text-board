@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { RarityBadge, DemoTag } from "@/components/Badges";
 import { SettingsToggles } from "@/components/Settings";
+import { AiKeySettings } from "@/components/AiKeySettings";
 import { vault, type VaultItem } from "@/lib/store.client";
 import { CONDITION_SHORT, won } from "@/lib/labels";
 import type { Rarity } from "@/lib/types";
@@ -102,6 +103,7 @@ export default function VaultPage() {
         {items.length > 0 && <button className="w-full py-3 text-sm text-danger" onClick={clear}>전체 기록 삭제</button>}
 
         <h2 className="pt-2 font-bold">설정</h2>
+        <AiKeySettings />
         <SettingsToggles />
         <p className="text-[11px] text-navy/40">보관함 기록은 이 기기의 브라우저에만 저장되며 서버로 전송되지 않습니다. 브라우저 데이터를 삭제하면 함께 지워집니다.</p>
       </div>

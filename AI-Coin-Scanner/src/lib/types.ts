@@ -132,4 +132,6 @@ export interface AnalysisResponse {
   quality: { ok: boolean; issues: string[] };
   coins: DetectedCoin[];
   message?: string;
+  /** manual 모드가 된 이유 */
+  reason?: "no_key" | "bad_key" | "quota" | "error";
 }

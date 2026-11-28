@@ -70,3 +70,32 @@ export const vault = {
 };
 
 export const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
+
+// ── 사용자 본인 Gemini API 키 (서버에 저장하지 않음) ──
+// 기억하기: localStorage(이 기기에 유지) / 아니면 sessionStorage(탭을 닫으면 삭제)
+const KEY_NAME = "coin-user-gemini-key";
+export const userKey = {
+  get(): string | null {
+    try { return localStorage.getItem(KEY_NAME) || sessionStorage.getItem(KEY_NAME); } catch { return null; }
+  },
+  remembered(): boolean {
+    try { return !!localStorage.getItem(KEY_NAME); } catch { return false; }
+  },
+  set(value: string, remember: boolean) {
+    try {
+      localStorage.removeItem(KEY_NAME); sessionStorage.removeItem(KEY_NAME);
+      (remember ? localStorage : sessionStorage).setItem(KEY_NAME, value.trim());
+    } catch { /* 저장소 차단 */ }
+  },
+  clear() { try { localStorage.removeItem(KEY_NAME); sessionStorage.removeItem(KEY_NAME); } catch { /* ignore */ } },
+};
+
+/** 분석 요청 (서버 키가 없을 때 사용자 키를 헤더로 전달) */
+export async function requestAnalysis(mode: string, images: { data: string; mediaType: string }[]) {
+  const headers: Record<string, string> = { "content-type": "application/json" };
+  const k = userKey.get();
+  if (k) headers["x-user-gemini-key"] = k;
+  const res = await fetch("/api/analyze", { method: "POST", headers, body: JSON.stringify({ mode, images }) });
+  if (res.status === 429) throw new Error((await res.json()).error);
+  return res.json();
+}

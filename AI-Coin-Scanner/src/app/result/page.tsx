@@ -6,7 +6,8 @@ import { ValuationPanel } from "@/components/ValuationPanel";
 import { EditSheet, type EditValue } from "@/components/EditSheet";
 import { CoinArt } from "@/components/CoinArt";
 import { RarityBadge } from "@/components/Badges";
-import { loadScan, saveScan, uid, vault, type ScanSession } from "@/lib/store.client";
+import { loadScan, requestAnalysis, saveScan, uid, vault, type ScanSession } from "@/lib/store.client";
+import { AiKeySettings } from "@/components/AiKeySettings";
 import { assess, canCelebrate, type CoinState } from "@/lib/analysis";
 import { findCoins } from "@/lib/catalog";
 import { valuate } from "@/lib/price";
@@ -57,6 +58,7 @@ export default function ResultPage() {
   const [selected, setSelected] = useState<number | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [toast, setToast] = useState<string | null>(null);
+  const [reanalyzing, setReanalyzing] = useState(false);
 
   useEffect(() => setSession(loadScan()), []);
   const entries = useMemo(() => (session ? buildEntries(session) : []), [session]);
@@ -101,6 +103,16 @@ export default function ResultPage() {
     play("save");
     flash(`${coinTitle(e.coin)}을(를) 보관함에 저장했습니다.`);
   };
+  const reanalyze = async () => {
+    setReanalyzing(true);
+    play("scan");
+    try {
+      const analysis = await requestAnalysis(session.mode, session.photos.map((p) => ({ data: p.split(",")[1], mediaType: "image/jpeg" })));
+      const next = { ...session, id: uid(), analysis, edits: {} };
+      saveScan(next); setSession(next);
+    } catch (e) { flash(e instanceof Error ? e.message : "분석에 실패했습니다."); }
+    setReanalyzing(false);
+  };
   const flash = (m: string) => { setToast(m); setTimeout(() => setToast(null), 2200); };
 
   const isMulti = session.mode === "multi" && entries.length > 1;
@@ -117,7 +129,13 @@ export default function ResultPage() {
       <Header title={isMulti ? "다중 동전 감정 결과" : "감정 결과"} right={<Link href="/scan" className="px-3 text-sm font-semibold text-navy/60">다시 감정</Link>} />
       <div className="space-y-4 px-4">
         {session.analysis.message && (
-          <div className="rounded-xl bg-navy/5 p-3 text-sm">{session.analysis.message}</div>
+          <div className={`rounded-xl p-3 text-sm ${session.analysis.reason ? "border border-amber-300 bg-amber-50 text-amber-900" : "bg-navy/5"}`}>{session.analysis.message}</div>
+        )}
+        {session.analysis.mode === "manual" && session.analysis.reason && session.photos.length > 0 && (
+          <div className="space-y-2">
+            {(session.analysis.reason === "no_key" || session.analysis.reason === "bad_key") && <AiKeySettings compact />}
+            <button className="btn-gold w-full" disabled={reanalyzing} onClick={reanalyze}>{reanalyzing ? "AI가 다시 분석하는 중…" : "같은 사진으로 AI 다시 분석"}</button>
+          </div>
         )}
         {session.analysis.quality.issues.length > 0 && (
           <div className="rounded-xl border border-danger/30 bg-danger/5 p-3 text-sm text-danger">{session.analysis.quality.issues.join(" · ")}</div>
@@ -160,7 +178,7 @@ export default function ResultPage() {
             </div>
 
             {e.state !== "ok" ? (
-              <RetakeCard e={e} onEdit={() => setEditing(e.det.index)} />
+              <RetakeCard e={e} manual={session.analysis.mode === "manual"} onEdit={() => setEditing(e.det.index)} />
             ) : e.coin && (
               <>
                 <ValuationPanel coin={e.coin} condition={e.value.condition} celebrate={!e.userEdited && canCelebrate(e.det)} />
@@ -192,7 +210,14 @@ function Stat({ label, value, gold }: { label: string; value: number; gold?: boo
   return <div className={`card py-3 ${gold ? "bg-navy text-gold" : ""}`}><p className={`text-xs ${gold ? "text-gold/70" : "text-navy/50"}`}>{label}</p><p className="text-2xl font-extrabold">{value}개</p></div>;
 }
 
-function RetakeCard({ e, onEdit }: { e: Entry; onEdit: () => void }) {
+function RetakeCard({ e, onEdit, manual }: { e: Entry; onEdit: () => void; manual?: boolean }) {
+  if (manual) return (
+    <section className="card p-5">
+      <p className="text-lg font-bold">액면가 · 연도를 직접 입력해 주세요</p>
+      <p className="mt-1 text-sm text-navy/60">AI 판독을 하지 못했습니다. 동전에 적힌 숫자와 연도를 선택하면 바로 시세를 확인할 수 있습니다.</p>
+      <button className="btn-primary mt-4 w-full" onClick={onEdit}>직접 입력</button>
+    </section>
+  );
   return (
     <section className="card border-2 border-danger/30 p-5">
       <p className="text-lg font-bold text-danger">{e.state === "retake" ? "판독 실패 · 재촬영 또는 직접 입력" : "확인이 필요합니다"}</p>

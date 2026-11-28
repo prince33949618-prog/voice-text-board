@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createHash } from "node:crypto";
-import { readCoins } from "@/lib/ai.server";
+import { GeminiError, readCoins } from "@/lib/ai.server";
 import { normalizeDetections } from "@/lib/analysis";
 import type { AnalysisResponse } from "@/lib/types";
 
@@ -22,6 +22,10 @@ function rateLimited(ip: string) {
   return recent.length > limit;
 }
 
+const manual = (message: string, reason: NonNullable<AnalysisResponse["reason"]>): AnalysisResponse => ({
+  mode: "manual", provider: null, quality: { ok: true, issues: [] }, coins: [], message, reason,
+});
+
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (rateLimited(ip)) return NextResponse.json({ error: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요." }, { status: 429 });
@@ -41,13 +45,11 @@ export async function POST(req: Request) {
   if (cached) return NextResponse.json(cached);
 
   try {
-    const result = await readCoins(images);
+    const userKey = req.headers.get("x-user-gemini-key")?.trim() || null;
+    if (userKey && !/^[A-Za-z0-9_\-]{20,100}$/.test(userKey)) return NextResponse.json(manual("입력한 Gemini API 키 형식이 올바르지 않습니다. 설정에서 다시 입력해 주세요.", "bad_key"));
+    const result = await readCoins(images, userKey);
     if (!result) {
-      const manual: AnalysisResponse = {
-        mode: "manual", provider: null, quality: { ok: true, issues: [] }, coins: [],
-        message: "AI 판독이 설정되지 않아 액면가·연도를 직접 입력해 주세요.",
-      };
-      return NextResponse.json(manual);
+      return NextResponse.json(manual("AI 판독용 API 키가 설정되지 않아 사진을 읽지 못했습니다. 보관함 › 설정에서 본인의 Gemini API 키를 입력하면 자동 판독됩니다. 지금은 액면가·연도를 직접 입력해 주세요.", "no_key"));
     }
     const raw = result.raw as { quality?: { ok?: boolean; issues?: unknown[] } };
     const response: AnalysisResponse = {
@@ -65,9 +67,10 @@ export async function POST(req: Request) {
     return NextResponse.json(response);
   } catch (e) {
     console.error("analyze failed", e instanceof Error ? e.message : e);
-    return NextResponse.json({
-      mode: "manual", provider: null, quality: { ok: true, issues: [] }, coins: [],
-      message: "AI 판독 중 오류가 발생했습니다. 액면가·연도를 직접 입력해 주세요.",
-    } satisfies AnalysisResponse);
+    if (e instanceof GeminiError && (e.status === 400 || e.status === 401 || e.status === 403))
+      return NextResponse.json(manual("Gemini API 키가 거부되었습니다. 키가 올바른지, Google AI Studio에서 사용 가능한 상태인지 확인해 주세요.", "bad_key"));
+    if (e instanceof GeminiError && e.status === 429)
+      return NextResponse.json(manual("Gemini API 사용 한도를 초과했습니다. 잠시 후 다시 시도해 주세요.", "quota"));
+    return NextResponse.json(manual("AI 판독 중 오류가 발생했습니다. 다시 시도하거나 액면가·연도를 직접 입력해 주세요.", "error"));
   }
 }
