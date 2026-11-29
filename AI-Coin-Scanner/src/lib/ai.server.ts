@@ -86,7 +86,8 @@ export type Provider = "anthropic" | "gateway" | "gemini";
 
 export function activeProvider(reqHeaders?: Headers): Provider | null {
   const want = process.env.AI_PROVIDER;
-  if (want === "gemini" && process.env.GEMINI_API_KEY) return "gemini";
+  // AI_PROVIDER=gemini 이면 Gemini만 사용 (키가 없으면 서버 AI 없음 → 사용자 키 입력 안내)
+  if (want === "gemini") return process.env.GEMINI_API_KEY ? "gemini" : null;
   if (process.env.ANTHROPIC_API_KEY) return "anthropic";
   if (gatewayToken(reqHeaders) || process.env.VERCEL) return "gateway";
   if (process.env.GEMINI_API_KEY) return "gemini";
@@ -127,7 +128,15 @@ export async function probeServerAi(reqHeaders?: Headers): Promise<{ ok: boolean
   if (!p) return { ok: false, provider: null, note: "서버 AI 미설정" };
   if (Date.now() - lastProbe < 60_000) return { ok: false, provider: p, note: "잠시 후 다시 시도 (분당 1회)" };
   lastProbe = Date.now();
-  if (p === "gemini") return { ok: true, provider: p, note: "Gemini 키 설정됨 (호출 확인 생략)" };
+  if (p === "gemini") {
+    try {
+      await callGemini([]);
+      return { ok: true, provider: p, note: "연결 정상" };
+    } catch (e) {
+      if (!(e instanceof AiError)) return { ok: true, provider: p, note: "연결 정상 (이미지 없는 테스트라 응답 형식은 무시)" };
+      return { ok: false, provider: p, status: e.status, note: e.message };
+    }
+  }
   const token = p === "anthropic" ? process.env.ANTHROPIC_API_KEY : gatewayToken(reqHeaders);
   if (!token) return { ok: false, provider: p, status: 401, note: "OIDC 토큰 없음" };
   const res = await fetch(p === "anthropic" ? "https://api.anthropic.com/v1/messages" : "https://ai-gateway.vercel.sh/v1/messages", {
