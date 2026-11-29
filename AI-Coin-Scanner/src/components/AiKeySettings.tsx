@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { userKey } from "@/lib/store.client";
 
 /** AI 판독 키 설정. 서버 키가 있으면 안내만 표시. */
-export function AiKeySettings({ onSaved, compact = false }: { onSaved?: () => void; compact?: boolean }) {
+export function AiKeySettings({ onSaved, compact = false, force = false }: { onSaved?: () => void; compact?: boolean; force?: boolean }) {
   const [server, setServer] = useState<boolean | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
   const [value, setValue] = useState("");
@@ -16,7 +16,7 @@ export function AiKeySettings({ onSaved, compact = false }: { onSaved?: () => vo
     fetch("/api/status").then((r) => r.json()).then((s) => setServer(!!s.serverAi)).catch(() => setServer(false));
   }, []);
 
-  if (server) return compact ? null : (
+  if (server && !force) return compact ? null : (
     <div className="card p-4 text-sm"><p className="font-bold">AI 판독</p><p className="mt-1 text-emerald">서비스 AI 판독이 켜져 있습니다. 별도 설정이 필요 없습니다.</p></div>
   );
 

@@ -133,7 +133,7 @@ export default function ResultPage() {
         )}
         {session.analysis.mode === "manual" && session.analysis.reason && session.photos.length > 0 && (
           <div className="space-y-2">
-            {(session.analysis.reason === "no_key" || session.analysis.reason === "bad_key") && <AiKeySettings compact />}
+            {(session.analysis.reason === "no_key" || session.analysis.reason === "bad_key") && <AiKeySettings compact force />}
             <button className="btn-gold w-full" disabled={reanalyzing} onClick={reanalyze}>{reanalyzing ? "AI가 다시 분석하는 중…" : "같은 사진으로 AI 다시 분석"}</button>
           </div>
         )}

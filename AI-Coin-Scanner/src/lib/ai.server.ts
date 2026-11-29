@@ -27,16 +27,17 @@ function extractJson(text: string): unknown {
   return JSON.parse(text.slice(s, e + 1));
 }
 
-async function callAnthropic(images: Img[]): Promise<unknown> {
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
+export class AiError extends Error {
+  constructor(public provider: string, public status: number) { super(`${provider} API ${status}`); }
+}
+
+/** Claude 호출. 직접(ANTHROPIC_API_KEY) 또는 Vercel AI Gateway(같은 Messages API 형식) */
+async function callAnthropic(images: Img[], via: { url: string; headers: Record<string, string>; model: string }): Promise<unknown> {
+  const res = await fetch(via.url, {
     method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-api-key": process.env.ANTHROPIC_API_KEY!,
-      "anthropic-version": "2023-06-01",
-    },
+    headers: { "content-type": "application/json", "anthropic-version": "2023-06-01", ...via.headers },
     body: JSON.stringify({
-      model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
+      model: via.model,
       max_tokens: 4000,
       messages: [{
         role: "user",
@@ -47,7 +48,10 @@ async function callAnthropic(images: Img[]): Promise<unknown> {
       }],
     }),
   });
-  if (!res.ok) throw new Error(`Anthropic API ${res.status}`);
+  if (!res.ok) {
+    console.error("claude call failed", res.status, (await res.text().catch(() => "")).slice(0, 300));
+    throw new AiError("claude", res.status);
+  }
   const json = (await res.json()) as { content: { type: string; text?: string }[] };
   return extractJson(json.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
 }
@@ -73,22 +77,63 @@ async function callGemini(images: Img[], apiKey = process.env.GEMINI_API_KEY!): 
   throw last ?? new GeminiError(500);
 }
 
-export function activeProvider(): "anthropic" | "gemini" | null {
+/** Vercel AI Gateway 인증: 게이트웨이 키가 있으면 그 키, 없으면 Vercel 배포의 OIDC 토큰(키 발급 불필요) */
+function gatewayToken(reqHeaders?: Headers): string | null {
+  return process.env.AI_GATEWAY_API_KEY || reqHeaders?.get("x-vercel-oidc-token") || process.env.VERCEL_OIDC_TOKEN || null;
+}
+
+export type Provider = "anthropic" | "gateway" | "gemini";
+
+export function activeProvider(reqHeaders?: Headers): Provider | null {
   const want = process.env.AI_PROVIDER;
   if (want === "gemini" && process.env.GEMINI_API_KEY) return "gemini";
   if (process.env.ANTHROPIC_API_KEY) return "anthropic";
+  if (gatewayToken(reqHeaders) || process.env.VERCEL) return "gateway";
   if (process.env.GEMINI_API_KEY) return "gemini";
   return null;
 }
 
-export class GeminiError extends Error {
-  constructor(public status: number) { super(`Gemini API ${status}`); }
+export class GeminiError extends AiError {
+  constructor(status: number) { super("gemini", status); }
 }
 
-/** 서버 키가 있으면 서버 키, 없으면 사용자가 보낸 본인 Gemini 키(요청 1회에만 사용, 저장·로그 없음) */
-export async function readCoins(images: Img[], userGeminiKey?: string | null) {
-  const p = activeProvider();
-  if (p) return { provider: p, keySource: "server" as const, raw: p === "anthropic" ? await callAnthropic(images) : await callGemini(images) };
-  if (userGeminiKey) return { provider: "gemini" as const, keySource: "user" as const, raw: await callGemini(images, userGeminiKey) };
+/**
+ * 우선순위: Anthropic 직접 키 → Vercel AI Gateway(Claude) → 서버 Gemini 키 → 사용자 본인 Gemini 키.
+ * 사용자 키는 요청 1회에만 쓰고 저장·로그하지 않는다.
+ */
+export async function readCoins(images: Img[], userGeminiKey?: string | null, reqHeaders?: Headers) {
+  const p = activeProvider(reqHeaders);
+  try {
+    if (p === "anthropic")
+      return { provider: "claude", raw: await callAnthropic(images, { url: "https://api.anthropic.com/v1/messages", headers: { "x-api-key": process.env.ANTHROPIC_API_KEY! }, model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5" }) };
+    if (p === "gateway") {
+      const token = gatewayToken(reqHeaders);
+      if (!token) throw new AiError("gateway", 401);
+      return { provider: "claude", raw: await callAnthropic(images, { url: "https://ai-gateway.vercel.sh/v1/messages", headers: { authorization: `Bearer ${token}` }, model: process.env.AI_GATEWAY_MODEL || "anthropic/claude-sonnet-5.5" }) };
+    }
+    if (p === "gemini") return { provider: "gemini", raw: await callGemini(images) };
+  } catch (e) {
+    // 서버 AI가 실패했는데 사용자 키가 있으면 사용자 키로 한 번 더 시도
+    if (!userGeminiKey) throw e;
+  }
+  if (userGeminiKey) return { provider: "gemini", raw: await callGemini(images, userGeminiKey) };
   return null;
+}
+
+let lastProbe = 0;
+/** 서버 AI 연결 확인 (짧은 텍스트 요청, 분당 1회) */
+export async function probeServerAi(reqHeaders?: Headers): Promise<{ ok: boolean; provider: Provider | null; status?: number; note?: string }> {
+  const p = activeProvider(reqHeaders);
+  if (!p) return { ok: false, provider: null, note: "서버 AI 미설정" };
+  if (Date.now() - lastProbe < 60_000) return { ok: false, provider: p, note: "잠시 후 다시 시도 (분당 1회)" };
+  lastProbe = Date.now();
+  if (p === "gemini") return { ok: true, provider: p, note: "Gemini 키 설정됨 (호출 확인 생략)" };
+  const token = p === "anthropic" ? process.env.ANTHROPIC_API_KEY : gatewayToken(reqHeaders);
+  if (!token) return { ok: false, provider: p, status: 401, note: "OIDC 토큰 없음" };
+  const res = await fetch(p === "anthropic" ? "https://api.anthropic.com/v1/messages" : "https://ai-gateway.vercel.sh/v1/messages", {
+    method: "POST",
+    headers: { "content-type": "application/json", "anthropic-version": "2023-06-01", ...(p === "anthropic" ? { "x-api-key": token } : { authorization: `Bearer ${token}` }) },
+    body: JSON.stringify({ model: p === "anthropic" ? process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5" : process.env.AI_GATEWAY_MODEL || "anthropic/claude-sonnet-5.5", max_tokens: 5, messages: [{ role: "user", content: "Reply OK" }] }),
+  });
+  return { ok: res.ok, provider: p, status: res.status, note: res.ok ? "연결 정상" : (await res.text().catch(() => "")).slice(0, 200) };
 }
